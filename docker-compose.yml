@@ -1,0 +1,22 @@
+services:
+  fxbot:
+    build: .
+    container_name: fxbot
+    restart: unless-stopped
+
+    # env file with secrets (BOT_TOKEN etc.)
+    env_file:
+      - .env
+
+    # persist sqlite on host volume
+    volumes:
+      - fxbot_data:/data
+
+    # override DB location to persisted volume
+    environment:
+      DB_PATH: /data/fxbot.sqlite3
+      MPLBACKEND: Agg
+      TZ: UTC
+
+volumes:
+  fxbot_data:
